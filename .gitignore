@@ -1,0 +1,46 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# dbt
+target/
+dbt_packages/
+.user.yml
+profiles.yml
+
+# Airflow
+logs/
+airflow.db
+airflow.cfg
+webserver_config.py
+
+# AI generated data
+*.parquet
+
+# Datasets
+*.csv
+
+# Raw datasets
+/raw/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+
+
+dbt_internal_packages/
