@@ -40,27 +40,37 @@ The system separates scheduled data processing from interactive AI applications.
 
 ```mermaid
 flowchart TD
-    A[Azure Blob Storage<br/>7 CSV datasets] -->|COPY INTO| B[(Snowflake RAW)]
-    B --> C[dbt STAGING<br/>Cleaning and type casting]
-    C --> D[dbt MARTS<br/>Facts and dimensions]
-    D --> E[Business analytics marts]
-    B --> F[Python review enrichment]
-    O[Ollama<br/>Qwen2.5 3B] -.-> F
-    F --> G[(Snowflake AI<br/>REVIEW_ENRICHED)]
-    C --> H[dbt mart_review_insights]
-    G --> H
-    C --> I[RAG indexing<br/>Nomic embeddings]
-    I --> J[(Local Parquet cache)]
-    J --> K[Streamlit RAG assistant<br/>Cosine similarity + Qwen]
-    E --> L[Streamlit Text-to-SQL<br/>Qwen + Snowflake]
-    D --> L
-    O -.-> K
-    O -.-> L
-    M[Airflow in Docker<br/>Daily batch DAG] -. orchestrates .-> B
-    M -.-> C
-    M -.-> F
-    M -.-> H
+    A[Zomato Dataset] --> B[Azure Blob Storage]
+    B -->|COPY INTO| C[Snowflake RAW - Bronze]
+    C --> D[dbt STAGING - Silver]
+    D --> E[dbt MARTS - Gold]
+
+    D --> F[AI Review Enrichment]
+    F --> G[Ollama - Qwen2.5]
+    G --> H[(AI.REVIEW_ENRICHED)]
+
+    H --> I[mart_review_insights]
+    D --> I
+
+    D --> J[Nomic Embeddings]
+    J --> K[(Parquet Cache)]
+    K --> L[RAG Assistant]
+
+    E --> M[Text-to-SQL]
+
+    L --> N[Streamlit]
+    M --> N
+
+    style B fill:#0078d4,color:#fff
+    style C fill:#a16207,color:#fff
+    style D fill:#94a3b8,color:#111
+    style E fill:#eab308,color:#111
+    style G fill:#7c3aed,color:#fff
+    style H fill:#29b5e8,color:#fff
+    style J fill:#7c3aed,color:#fff
+    style N fill:#dc2626,color:#fff
 ```
+
 
 Solid arrows show data flow; dashed arrows represent orchestration or model access. The RAG and Text-to-SQL applications are run independently of the scheduled DAG.
 
